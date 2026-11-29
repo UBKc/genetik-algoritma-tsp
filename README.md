@@ -30,8 +30,8 @@ Her GA ayarı 10 farklı seed ile çalıştırıldı. Sapma: bulunan uzunluğun 
 | En yakın komşu | 23,45 | 24,31 | 24,63 | 27,09 |
 | En yakın komşu + 2-opt | 3,88 | 7,13 | 6,23 | 4,04 |
 | GA (ödev ayarları) | 18,87 | 20,95 | 42,09 | 84,78 |
-| GA (turnuva) | 8,71 | 10,16 | 8,77 | 13,14 |
-| GA (turnuva) + 2-opt | 5,94 | 8,39 | 5,51 | 8,59 |
+| GA (turnuva) | 8,38 | 11,62 | 8,56 | 11,80 |
+| GA (turnuva) + 2-opt | 6,20 | 9,52 | 5,23 | 7,93 |
 | **Memetik GA** | **0,16** | **0,00** | **0,22** | **0,00** |
 
 ### Memetik GA'nın optimumu bulduğu çalıştırma sayısı
@@ -51,6 +51,10 @@ Diğer GA ayarları hiçbir çalıştırmada optimumu bulamadı. En iyi değerle
 - **Memetik GA en iyi sonucu daha az hesapla veriyor.** 2-opt her bireyi yerel optimuma taşıdığı için GA sadece yerel optimumlar arasında arama yapıyor. 30 birey ve 100 nesil yetti, süre turnuva GA'nın yarısından az.
 - 2-opt'lu yöntemler arasında da fark büyük: tek bir başlangıç turuna 2-opt uygulamak bir yerel optimumda kalıyor, GA ise farklı yerel optimumları birleştirip daha iyisini buluyor.
 
+## Yaptığım hatalar
+
+- **Seedler sabit olmasına rağmen turnuva GA başka bilgisayarda farklı sonuç verdi.** İlk sonuçları başka bir bilgisayarda almıştım. Kendi bilgisayarımda tekrar çalıştırınca en yakın komşu, ödev ayarları ve memetik GA birebir aynı çıktı ama turnuva GA'nın satırları değişti (örneğin berlin52'de ortalama sapma %10,16'dan %11,62'ye). Popülasyonu `np.argsort` ile sıralıyorum ve varsayılan sıralama kararlı değil, yani aynı uzunluktaki turların sırası işlemciye göre değişebiliyor. Tahminim, iki işlemcinin farklı SIMD komutları (biri AVX-512 destekliyor, diğeri desteklemiyor) yüzünden eşit turların sırasının farklı çıktığı. Turnuva seçimi sıradaki indekse baktığı için bu fark sonuca yansıyor. Aynı bilgisayarda iki kez çalıştırınca sonuç aynı. Tablodaki rakamlar artık bu bilgisayardaki çalıştırmadan geliyor. Bundan sonra `np.argsort(..., kind="stable")` kullanmak gerekiyor.
+
 ## Dosyalar
 
 | Dosya | Ne işe yarıyor |
@@ -69,7 +73,7 @@ pip install -r requirements.txt
 python karsilastir.py
 ```
 
-Tamamı yaklaşık 15-20 dakika sürüyor (2 çekirdekli işlemcide). Seedler sabit olduğu için sonuçlar her çalıştırmada aynı çıkıyor.
+Tamamı Ryzen 7 6800H işlemcide yaklaşık 10 dakika sürüyor. Seedler sabit olduğu için aynı bilgisayarda sonuçlar her çalıştırmada aynı çıkıyor (farklı işlemcide turnuva GA değişebiliyor, "Yaptığım hatalar" bölümüne bakın).
 
 Ödev sürümü `distance_matrix.xlsx` dosyasını okuyor. Ödevde verilen bu dosya elimde kalmadığı için repoya eklenmedi.
 
