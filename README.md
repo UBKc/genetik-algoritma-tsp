@@ -83,4 +83,4 @@ Problemler ve optimum değerler TSPLIB'den (Reinelt, G. "TSPLIB - A Traveling Sa
 
 ## Lisans
 
-MIT
+Kod MIT. `veri/` klasöründeki dört problem TSPLIB'den; TSPLIB sayfasında ayrı bir lisans belirtilmiyor.
