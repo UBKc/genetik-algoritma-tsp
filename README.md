@@ -1,6 +1,6 @@
 # Genetik Algoritma ile Gezgin Satıcı Problemi (TSP)
 
-*Genetic algorithm for the TSP, benchmarked on 4 TSPLIB instances against nearest neighbour and 2-opt. A plain GA stays 5-13% above the optimum; a memetic GA (GA + 2-opt on every child) finds the known optimum on berlin52 and kroA100 in 10/10 runs.*
+*Genetic algorithm for the TSP, benchmarked on 4 TSPLIB instances against nearest neighbour and 2-opt. A plain GA with tournament selection stays 8-12% above the optimum on average; a memetic GA (GA + 2-opt on every child) finds the known optimum on berlin52 and kroA100 in 10/10 runs.*
 
 Ders ödevi olarak yazdığım genetik algoritmayı (OX çaprazlama, inversion mutasyonu, elitizm) bilinen optimum çözümü olan TSPLIB problemlerinde denedim. Klasik yöntemlerle karşılaştırdım. Sade GA'nın 2-opt'u bile geçemediğini görünce GA'ya yerel arama ekleyip memetik algoritmaya çevirdim.
 
@@ -48,7 +48,7 @@ Diğer GA ayarları hiçbir çalıştırmada optimumu bulamadı. En iyi değerle
 
 - **Ödev ayarları küçük problemde idare ediyor, büyüdükçe çöküyor.** Ebeveynler hep en iyi 20 bireyden seçildiği için popülasyon çabuk birbirine benziyor. 100 şehirde ortalama %85 sapma var.
 - **Turnuva seçimi ve uzun çalışma GA'yı belirgin şekilde iyileştiriyor ama yine de 2-opt'un gerisinde.** 2000 nesil boyunca yaklaşık 600.000 tur üretmesine rağmen ortalamada en yakın komşu + 2-opt'tan kötü sonuç veriyor. Grafikte turnuva GA'nın 200. nesilden sonra neredeyse hiç ilerlemediği görülüyor.
-- **Memetik GA en iyi sonucu daha az hesapla veriyor.** 2-opt her bireyi yerel optimuma taşıdığı için GA sadece yerel optimumlar arasında arama yapıyor. 30 birey ve 100 nesil yetti, süre turnuva GA'nın yarısından az.
+- **Memetik GA en iyi sonucu daha az hesapla veriyor.** 2-opt her bireyi yerel optimuma taşıdığı için GA sadece yerel optimumlar arasında arama yapıyor. 30 birey ve 100 nesil yetti, süre turnuva GA'nın yarısı kadar ya da daha az.
 - 2-opt'lu yöntemler arasında da fark büyük: tek bir başlangıç turuna 2-opt uygulamak bir yerel optimumda kalıyor, GA ise farklı yerel optimumları birleştirip daha iyisini buluyor.
 
 ## Yaptığım hatalar
